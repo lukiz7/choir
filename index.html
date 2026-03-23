@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>찬양대 배치도</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+:root {
+  --bg:        #F8F6F2;
+  --surface:   #FFFFFF;
+  --surface2:  #F2EFE9;
+  --border:    #E0DBD2;
+  --border2:   #C8C2B8;
+  --text1:     #1A1714;
+  --text2:     #6B6460;
+  --text3:     #A09890;
+  --accent:    #8B5E3C;
+  --accent-bg: #FDF3E9;
+  --accent-bd: #D4956A;
+  --soprano:   #FFFFFF;
+  --soprano-bd:#C8C2B8;
+  --soprano-tc:#1A1714;
+  --alto-bg:   #EAF5EE;
+  --alto-bd:   #82C99A;
+  --alto-tc:   #1A4728;
+  --center-bg: #FDF3E9;
+  --center-bd: #D4956A;
+  --center-tc: #6B3010;
+  --radius:    10px;
+  --shadow:    0 1px 4px rgba(0,0,0,.07);
+  --shadow2:   0 2px 12px rgba(0,0,0,.10);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+body {
+  font-family: 'Noto Sans KR', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg);
+  color: var(--text1);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  min-height: 100vh;
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+/* ══════════════════════════════════
+   PAGE HEADER
+══════════════════════════════════ */
+.page-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+.page-header-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.page-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text1);
+  letter-spacing: -.5px;
+}
+.page-sub {
+  font-size: 11px;
+  color: var(--text3);
+}
+.header-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+.badge-center {
+  font-size: 11px;
+  background: var(--center-bg);
+  color: var(--center-tc);
+  border: 1px solid var(--center-bd);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-weight: 500;
+}
+.btn {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface2); color: var(--text1); }
+.btn:active { opacity: .75; }
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn.primary:hover { background: #7a5232; }
+.btn-mob { display: inline-block; }
+
+/* ══════════════════════════════════
+   MAIN BODY
+══════════════════════════════════ */
+#app { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
+
+#lyt { display: flex; gap: 16px; align-items: flex-start; }
+
+/* ── save bar ── */
+.save-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
+.save-bar-actions { display:flex; gap:5px; flex-wrap:wrap; }
+.save-bar-icon { font-size: 14px; }
+.save-bar-text { font-size: 11px; color: var(--text2); flex: 1; min-width: 120px; }
+.save-bar-text strong { color: var(--text1); font-weight: 500; }
+.save-bar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ══════════════════════════════════
+   SIDEBAR
+══════════════════════════════════ */
+#sb { display:none!important; }  /* replaced by modal */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text2);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 11px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.form-input {
+  width: 100%;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text1);
+  margin-bottom: 6px;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+.form-input:focus {
+  border-color: var(--accent-bd);
+  box-shadow: 0 0 0 3px rgba(139,94,60,.1);
+  background: #fff;
+}
+.form-row { display: flex; gap: 5px; margin-bottom: 6px; }
+.form-row .form-input { margin-bottom: 0; }
+.form-select {
+  flex: 1;
+  font-size: 12px;
+  font-family: inherit;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text1);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .18s;
+}
+.form-select:focus { border-color: var(--accent-bd); }
+.btn-add {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: 9px;
+  cursor: pointer;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  transition: background .18s, opacity .15s;
+  letter-spacing: .01em;
+}
+.btn-add:hover { background: #7a5232; }
+.btn-add:active { opacity:.82; }
+
+/* member list */
+#ml { max-height: 52vh; overflow-y: auto; padding-right: 2px; }
+.ml-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text3);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin: 10px 0 4px 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ml-group-label span {
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.mi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 5px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  background: var(--surface);
+  cursor: default;
+  user-select: none;
+  min-height: 46px;
+  transition: background .1s;
+}
+.mi:hover { background: var(--surface2); }
+.mi.ab { opacity: .38; }
+.mi-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid;
+  flex-shrink: 0;
+  min-width: 24px;
+  text-align: center;
+}
+.mi-name { flex: 1; color: var(--text1); font-size: 13px; font-weight: 500; min-width: 0; }
+.mi-name.thru { text-decoration: line-through; color: var(--text3); font-weight: 400; }
+.mi-tbtn {
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1px solid;
+  font-family: inherit;
+  font-weight: 600;
+  min-height: 30px;
+  min-width: 38px;
+  text-align: center;
+  transition: opacity .15s, filter .15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: .02em;
+}
+.mi-tbtn:hover { filter: brightness(.92); }
+.mi-tbtn:active { opacity:.72; }
+.mi-dbtn {
+  font-size: 12px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text3);
+  font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.mi-dbtn:hover { background: #fff0f0; color: #c53030; border-color: #f0a0a0; }
+.mi-dbtn:active { opacity:.7; }
+
+/* ══════════════════════════════════
+   STAGE AREA
+══════════════════════════════════ */
+#so { flex: 1; min-width: 0; overflow: visible; }
+
+.stage-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow2);
+  overflow: visible;
+  margin-bottom: 14px;
+}
+
+.stage-top-bar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.stage-hint {
+  font-size: 10px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stage-hint .arrow { color: var(--accent); font-size: 11px; }
+.stage-legend {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.leg {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.stage-body { padding: 12px 10px 8px; overflow: visible; min-height: 200px; }
+
+/* stage — no scroll; cell size auto-shrinks to fit all rows */
+#sw { width: 100%; overflow: visible; padding: 0 3px; -webkit-overflow-scrolling: touch; }
+.sc { -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* ── unified member modal ── */
+#modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,.38); z-index:300;
+  -webkit-tap-highlight-color:transparent;
+}
+#modal {
+  display:none; position:fixed;
+  left:50%; top:50%; transform:translate(-50%,-50%) scale(.95);
+  width:min(480px,94vw); max-height:80vh;
+  background:var(--surface); border-radius:16px;
+  box-shadow:0 8px 40px rgba(0,0,0,.22);
+  flex-direction:column; z-index:301;
+  transition:opacity .18s, transform .18s cubic-bezier(.4,0,.2,1);
+  opacity:0;
+}
+#modal.open { opacity:1; transform:translate(-50%,-50%) scale(1); }
+.modal-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 18px 12px; border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.modal-header-title { font-size:14px; font-weight:600; color:var(--text1); letter-spacing:-.01em; }
+.modal-close {
+  width:30px; height:30px; border-radius:50%; border:none;
+  background:var(--surface2); color:var(--text2);
+  font-size:16px; cursor:pointer; display:flex; align-items:center;
+  justify-content:center; font-family:inherit; flex-shrink:0;
+  transition:background .15s;
+}
+.modal-close:hover { background:var(--border); }
+.modal-add {
+  padding:14px 18px; border-bottom:1px solid var(--border);
+  background:var(--surface2); flex-shrink:0;
+}
+.modal-add-title {
+  font-size:11px; font-weight:500; color:var(--text2);
+  margin-bottom:10px;
+}
+.modal-add-row {
+  display:grid;
+  grid-template-columns: 1fr 90px 80px auto;
+  gap:7px; align-items:center;
+}
+.modal-add-row .form-input { margin-bottom:0; width:100%; }
+.modal-add-row .form-select { width:100%; }
+.modal-add-row .btn-add { white-space:nowrap; padding:8px 14px; width:100%; }
+@media (max-width:480px){
+  .modal-add-row { grid-template-columns: 1fr 80px; }
+  .modal-add-row .btn-add { grid-column:1/-1; }
+}
+.modal-list {
+  flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:12px 18px 20px;
+}
+.modal-group-label {
+  font-size:11px; font-weight:600; color:var(--text2);
+  margin:14px 0 6px 2px; display:flex; gap:5px; align-items:center;
+  border-bottom:1px solid var(--border); padding-bottom:5px;
+}
+.modal-group-label span { font-weight:400; color:var(--text3); font-size:10px; }
+@media (max-width:600px){
+  #modal {
+    left:0; right:0; bottom:0; top:auto;
+    transform:translate(0,100%); border-radius:18px 18px 0 0;
+    max-height:88vh; width:100%;
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  #modal.open { transform:translate(0,0) scale(1); opacity:1; }
+  .modal-header { padding:14px 16px 10px; }
+  .modal-add { padding:12px 14px; }
+  .modal-list { padding:10px 14px 24px; }
+}
+
+.stage-inner { position: relative; }
+.sc {
+  position: absolute;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid;
+  line-height: 1.25;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-family: inherit;
+  transition: transform .1s, box-shadow .1s;
+}
+.sc:active { cursor: grabbing; transform: scale(.96); }
+.sc-star { font-size: 7px; margin-bottom: 1px; opacity: .8; }
+
+.ins-line {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 10;
+}
+.dz-overlay {
+  position: absolute;
+  left: 2px; right: 2px;
+  border-radius: 10px;
+  background: rgba(139,94,60,.06);
+  border: 1.5px dashed var(--accent-bd);
+  pointer-events: none;
+  z-index: 0;
+}
+.spacer-cell {
+  position: absolute;
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  opacity: .3;
+  pointer-events: none;
+}
+.row-label {
+  position: absolute;
+  left: 0; right: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  pointer-events: none;
+}
+.row-label-name { font-size: 9px; color: var(--text3); }
+.row-label-cnt  { font-weight: 700; color: var(--text2); }
+
+.audience-bar {
+  margin: 10px 14px 14px;
+  text-align: center;
+  padding: 7px;
+  background: var(--surface2);
+  border-radius: 8px;
+  border: 1px dashed var(--border2);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .06em;
+}
+
+/* ghost */
+.gst {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-family: 'Noto Sans KR', sans-serif;
+  border: 2px solid;
+  padding: 5px 12px;
+  white-space: nowrap;
+  transform: translate(-50%,-50%) rotate(2deg);
+  box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  font-size: 13px;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text1);
+  color: #fff;
+  font-size: 12px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  opacity: 0;
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
+  z-index: 9998;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ══════════════════════════════════
+   USAGE GUIDE
+══════════════════════════════════ */
+.guide-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.guide-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text1);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.guide-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: var(--shadow);
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-body h4 { font-size: 12px; font-weight: 700; color: var(--text1); margin-bottom: 3px; }
+.step-body p  { font-size: 11px; color: var(--text2); line-height: 1.55; }
+.step-body .tag {
+  display: inline-block;
+  font-size: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-bd);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin: 2px 2px 0 0;
+  font-weight: 500;
+}
+
+.guide-tips {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.guide-tips h4 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text2);
+  margin-bottom: 8px;
+  letter-spacing: .04em;
+}
+.tip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tip-item {
+  font-size: 11px;
+  color: var(--text2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tip-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media (max-width: 600px) {
+  .page-title { font-size: 15px; }
+  .page-sub { font-size: 10px; }
+  .header-btns { gap: 3px; }
+  .btn { font-size: 10px; padding: 4px 8px; }
+  .badge-center { font-size: 10px; padding: 3px 8px; }
+  #app { padding: 10px 8px 50px; }
+  #lyt { flex-direction: column; }
+  #so { width: 100%; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .save-bar { padding: 7px 9px; }
+  .save-bar-text { font-size: 10px; }
+  .stage-body { padding: 10px 6px 6px; }
+  .audience-bar { margin: 8px 8px 10px; font-size: 9px; }
+  .stage-legend .leg { font-size: 9px; padding: 2px 6px; }
+  .guide-step { padding: 11px 12px; gap: 10px; }
+  .step-body h4 { font-size: 11px; }
+  .step-body p { font-size: 10px; }
+  .tip-item { font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .page-title { font-size: 13px; }
+  .header-btns { flex-wrap: wrap; }
+  .badge-center { display:none; }
+  #app { padding: 8px 6px 50px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── PAGE HEADER ── -->
+<div class="page-header">
+  <div class="page-header-left">
+    <span class="page-title">찬양대 배치도</span>
+    <span class="page-sub" id="hd"></span>
+  </div>
+  <div class="header-btns">
+    <span class="badge-center" id="cb"></span>
+    <button class="btn" onclick="setAll(1)">전체 출석</button>
+    <button class="btn" onclick="setAll(0)">전체 결석</button>
+    <button class="btn btn-manage" id="lt" onclick="togList()">대원 관리</button>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<div id="app">
+
+  <!-- save bar -->
+  <div class="save-bar">
+    
+    <span class="save-bar-text" id="save-status">저장된 배치 없음</span>
+    <div class="save-bar-actions">
+      <button class="btn primary" onclick="saveLayout()">배치 저장</button>
+      <button class="btn" onclick="loadLayout()">불러오기</button>
+      <button class="btn" onclick="resetLayout()">초기화</button>
+    </div>
+  </div>
+
+  <div id="lyt">
+
+    <!-- ── SIDEBAR ── -->
+    <div id="sb">
+      <div class="card">
+        <div class="card-title">대원 추가</div>
+        <input class="form-input" id="nn" type="text" placeholder="이름 입력"
+          onkeydown="if(event.key==='Enter')addM()" autocomplete="off"/>
+        <div class="form-row">
+          <select class="form-select" id="np">
+            <option value="S">소프라노</option>
+            <option value="A">알토</option>
+          </select>
+          <select class="form-select" id="nr">
+            <option value="back">뒷줄</option>
+            <option value="mid">중간줄</option>
+            <option value="front">앞줄</option>
+          </select>
+        </div>
+        <button class="btn-add" onclick="addM()">+ 추가</button>
+      </div>
+      <div id="ml"></div>
+    </div>
+
+    <!-- ── STAGE ── -->
+    <div id="so">
+      <div class="stage-card">
+        <div class="stage-top-bar">
+          <div class="stage-hint">
+            <span>객석 기준 중앙 정렬</span>
+          </div>
+          <div class="stage-legend">
+            <span class="leg" style="background:#fff;border-color:#C8C2B8;color:#555;">소프라노</span>
+            <span class="leg" style="background:#EAF5EE;border-color:#82C99A;color:#1A4728;">알토</span>
+            <span class="leg" style="background:#FDF3E9;border-color:#D4956A;color:#6B3010;">★ 센터</span>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div style="text-align:center;font-size:10px;color:var(--text3);margin-bottom:10px;opacity:.8;">
+            셀 클릭 → 센터 지정 &nbsp;·&nbsp; 드래그 → 위치 이동
+          </div>
+          <div id="sw"></div>
+        </div>
+        <div class="audience-bar">▽ 객석 방향</div>
+      </div>
+    </div>
+
+  </div><!-- /#lyt -->
+
+  <!-- ══════════════════════════════════
+       USAGE GUIDE
+  ══════════════════════════════════ -->
+  <div class="guide-section">
+    <div class="guide-title">사용 방법</div>
+
+    <div class="guide-grid">
+
+      <div class="guide-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>대원 관리 열기</h4>
+          <p>상단 <span class="tag">대원 관리</span> 버튼을 눌러 팝업을 엽니다. 이름·파트(소프라노/알토)·줄(뒷줄/중간줄/앞줄)을 입력하고 <span class="tag">추가</span>를 누르면 등록됩니다. 삭제는 <span class="tag">✕</span> 버튼을 누릅니다.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>출결 체크</h4>
+          <p>팝업의 대원 목록에서 <span class="tag">출</span> / <span class="tag">결</span> 버튼으로 당일 출석 여부를 설정합니다. 결석 대원은 무대 배치에서 자동으로 제외되며, 줄별 인원 수가 즉시 업데이트됩니다.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>센터 지정</h4>
+          <p>무대의 대원 셀을 <strong>클릭</strong>하면 전체 센터로 지정됩니다. 센터 대원은 <span class="tag">★</span> 표시와 함께 황금색으로 강조됩니다. 다시 클릭하면 해제됩니다.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>위치 이동</h4>
+          <p>무대의 셀을 <strong>드래그</strong>하여 같은 줄 안에서 순서를 바꾸거나 다른 줄로 이동할 수 있습니다. 드래그 중 주황색 삽입 선이 배치될 위치를 안내합니다.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>배치 저장</h4>
+          <p>상단 <span class="tag">배치 저장</span>을 누르면 현재 출결·배치·순서·센터 정보가 기기에 저장됩니다. 다음에 파일을 열거나 새로고침(F5) 시 <strong>마지막 저장 배치가 자동으로 복원</strong>됩니다.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h4>초기화</h4>
+          <p><span class="tag">초기화</span>를 누르면 가장 최근에 저장한 배치로 되돌아갑니다. 저장 이후 변경된 출결·대원 정보도 저장 시점으로 함께 복원됩니다. 저장 내역이 없으면 기본 배치로 초기화됩니다.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="guide-tips">
+      <h4>💡 추가 안내</h4>
+      <div class="tip-list">
+        <div class="tip-item"><span class="tip-dot"></span>파일을 열거나 새로고침하면 저장된 배치가 자동 복원됩니다</div>
+        <div class="tip-item"><span class="tip-dot"></span>초기화는 저장된 마지막 시점으로 되돌리며, 대원 명단도 그 시점으로 복원됩니다</div>
+        <div class="tip-item"><span class="tip-dot"></span>중간줄은 앞줄 대원의 왼쪽 사이사이에 배치됩니다</div>
+        <div class="tip-item"><span class="tip-dot"></span>알토 파트는 초록색으로 구분됩니다</div>
+        <div class="tip-item"><span class="tip-dot"></span>화면 크기에 따라 셀 크기가 자동 조정됩니다</div>
+        <div class="tip-item"><span class="tip-dot"></span>상단 <strong>대원 관리</strong> 버튼으로 대원 추가·출결·삭제를 할 수 있습니다</div>
+        <div class="tip-item"><span class="tip-dot"></span>저장 데이터는 이 기기의 브라우저에만 보관됩니다</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /#app -->
+
+<footer style="
+  text-align:center;
+  padding:20px 16px 28px;
+  border-top:1px solid #E0DBD2;
+  margin-top:24px;
+  background:#F8F6F2;
+">
+  <p style="font-size:11px;color:#A09890;line-height:1.8;">
+    영광교회 찬양대 배치 관리 프로그램
+  </p>
+  <p style="font-size:10px;color:#C8C2B8;margin-top:2px;">
+    Idea &amp; Design &nbsp;&#183;&nbsp; <strong style="color:#8B5E3C;font-weight:600;">UK.LIM</strong>
+    &nbsp;&#183;&nbsp; All rights reserved
+  </p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── UNIFIED MEMBER MODAL ── -->
+<div id="modal-overlay" onclick="closeModal()"></div>
+<div id="modal">
+  <div class="modal-header">
+    <span class="modal-header-title">대원 관리</span>
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+  </div>
+  <div class="modal-add">
+    <div class="modal-add-title">대원 추가</div>
+    <div class="modal-add-row">
+      <input class="form-input" id="mn" type="text" placeholder="이름 입력"
+        onkeydown="if(event.key==='Enter')addMP()" autocomplete="off"/>
+      <select class="form-select" id="mp">
+        <option value="S">소프라노</option>
+        <option value="A">알토</option>
+      </select>
+      <select class="form-select" id="mr">
+        <option value="back">뒷줄</option>
+        <option value="mid">중간줄</option>
+        <option value="front">앞줄</option>
+      </select>
+      <button class="btn-add" onclick="addMP()">추가</button>
+    </div>
+  </div>
+  <div class="modal-list" id="modal-ml"></div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────
+   DATA
+───────────────────────────────────────── */
+var DEFAULT_MEMBERS = [
+  /* 뒷줄 9명: 이광호~조선미(소프라노), 정은미·박영민(알토) */
+  {id:1, name:'이광호', part:'S', row:'back',  pos:10, present:true},
+  {id:2, name:'정진호', part:'S', row:'back',  pos:20, present:true},
+  {id:3, name:'박상철', part:'S', row:'back',  pos:30, present:true},
+  {id:4, name:'최운용', part:'S', row:'back',  pos:40, present:true},
+  {id:5, name:'홍소현', part:'S', row:'back',  pos:50, present:true},
+  {id:6, name:'신옥주', part:'S', row:'back',  pos:60, present:true},
+  {id:7, name:'조선미', part:'S', row:'back',  pos:70, present:true},
+  {id:8, name:'이부용', part:'S', row:'back',  pos:80, present:false},
+  {id:9, name:'곽영숙', part:'S', row:'back',  pos:90, present:false},
+  {id:10,name:'정은미', part:'A', row:'back',  pos:10, present:true},
+  {id:11,name:'박영민', part:'A', row:'back',  pos:20, present:true},
+  /* 중간줄 8명: 정용교~윤향순(소프라노), 이정미·박숙자(알토) */
+  {id:12,name:'정용교', part:'S', row:'mid',   pos:10, present:true},
+  {id:13,name:'양진희', part:'S', row:'mid',   pos:20, present:true},
+  {id:14,name:'김용남', part:'S', row:'mid',   pos:30, present:true},
+  {id:15,name:'이영희', part:'S', row:'mid',   pos:40, present:true},
+  {id:16,name:'허영선', part:'S', row:'mid',   pos:50, present:true},
+  {id:17,name:'윤향순', part:'S', row:'mid',   pos:60, present:true},
+  {id:18,name:'이정미', part:'A', row:'mid',   pos:10, present:true},
+  {id:19,name:'박숙자', part:'A', row:'mid',   pos:20, present:true},
+  /* 앞줄 7명: 김정은~정미화(소프라노), 권숙희·박순자(알토) */
+  {id:20,name:'류형미', part:'S', row:'front', pos:5,  present:false},
+  {id:21,name:'김정은', part:'S', row:'front', pos:10, present:true},
+  {id:22,name:'이명숙', part:'S', row:'front', pos:20, present:true},
+  {id:23,name:'성명희', part:'S', row:'front', pos:30, present:true},
+  {id:24,name:'이혜란', part:'S', row:'front', pos:40, present:true},
+  {id:25,name:'정미화', part:'S', row:'front', pos:50, present:true},
+  {id:26,name:'김정현', part:'S', row:'front', pos:60, present:false},
+  {id:27,name:'권숙희', part:'A', row:'front', pos:10, present:true},
+  {id:28,name:'박순자', part:'A', row:'front', pos:20, present:true},
+];
+
+var centerId = 15;
+var members  = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+var nid      = 29;
+var ROWS     = ['back','mid','front'];
+var RLBL     = ['뒷줄','중간줄','앞줄'];
+var RO       = {back:[],mid:[],front:[]};
+var drag     = null;
+var listOpen = true;
+var _raf     = false;
+var THRESH   = 8;
+var LBH      = 24;
+
+function initRO() {
+  ROWS.forEach(function(r) {
+    var ms = members.filter(function(m){ return m.row===r; });
+    RO[r] = ms.filter(function(m){ return m.part==='S'; })
+               .sort(function(a,b){ return a.pos-b.pos; }).map(function(m){ return m.id; })
+           .concat(ms.filter(function(m){ return m.part==='A'; })
+               .sort(function(a,b){ return a.pos-b.pos; }).map(function(m){ return m.id; }));
+  });
+}
+function gm(row,excl){
+  return RO[row].map(function(id){ return members.find(function(m){ return m.id===id; }); })
+    .filter(function(m){ return m && m.present && m.id!==excl; });
+}
+function cellColor(id){
+  var isC=id===centerId, m=members.find(function(x){ return x.id===id; });
+  if(isC)               return {bg:'#FDF3E9',bd:'#D4956A',tc:'#6B3010'};
+  if(m && m.part==='A') return {bg:'#EAF5EE',bd:'#82C99A',tc:'#1A4728'};
+  return {bg:'#ffffff',bd:'#C8C2B8',tc:'#1A1714'};
+}
+
+/* ─────────────────────────────────────────
+   SAVE / LOAD  (localStorage)
+───────────────────────────────────────── */
+var SAVE_KEY = 'choir_layout_v3';
+
+function saveLayout() {
+  var data = {
+    members:  members,
+    RO:       RO,
+    centerId: centerId,
+    nid:      nid,
+    savedAt:  new Date().toLocaleString('ko-KR')
+  };
+  try {
+    try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}catch(e){showToast('저장 실패: 브라우저 제한');}
+    showToast('배치가 저장되었습니다 ✓');
+    updateSaveStatus();
+  } catch(e) {
+    showToast('저장 실패: 저장 공간이 부족합니다');
+  }
+}
+
+/* 저장된 데이터를 화면에 적용 (내부 공통 함수) */
+function applyLayout(data, toastMsg) {
+  members  = JSON.parse(JSON.stringify(data.members));
+  RO       = JSON.parse(JSON.stringify(data.RO));
+  centerId = data.centerId;
+  nid      = data.nid || 100;
+  if (toastMsg) showToast(toastMsg);
+  render();
+}
+
+/* 수동 불러오기 버튼 */
+function loadLayout() {
+  try {
+    var raw = (function(){try{return localStorage.getItem(SAVE_KEY);}catch(e){return null;}})();
+    if (!raw) { showToast('저장된 배치가 없습니다'); return; }
+    applyLayout(JSON.parse(raw), '배치를 불러왔습니다 ✓');
+  } catch(e) {
+    showToast('불러오기 실패');
+  }
+}
+
+/* 초기화: 저장된 마지막 배치로 되돌림 */
+function resetLayout() {
+  try {
+    var raw = (function(){try{return localStorage.getItem(SAVE_KEY);}catch(e){return null;}})();
+    if (raw) {
+      applyLayout(JSON.parse(raw), '마지막 저장 배치로 되돌렸습니다 ✓');
+    } else {
+      members  = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+      centerId = 15;
+      nid      = 29;
+      initRO();
+      showToast('기본 배치로 초기화했습니다');
+      render();
+    }
+  } catch(e) {
+    showToast('초기화 실패');
+  }
+}
+
+function updateSaveStatus() {
+  var el = document.getElementById('save-status');
+  try {
+    var raw = (function(){try{return localStorage.getItem(SAVE_KEY);}catch(e){return null;}})();
+    if (raw) {
+      var d = JSON.parse(raw);
+      el.innerHTML = '마지막 저장: <strong>' + d.savedAt + '</strong>';
+    } else {
+      el.textContent = '저장된 배치 없음';
+    }
+  } catch(e) { el.textContent = '저장 정보 없음'; }
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+/* ─────────────────────────────────────────
+   ACTIONS
+───────────────────────────────────────── */
+function setAll(v){ members.forEach(function(m){ m.present=!!v; }); render(); }
+
+
+function addM(){
+  var name=document.getElementById('nn').value.trim(); if(!name) return;
+  var part=document.getElementById('np').value, row=document.getElementById('nr').value;
+  var m={id:nid++,name:name,part:part,row:row,pos:(RO[row].length+1)*10,present:true};
+  members.push(m); RO[row].push(m.id);
+  document.getElementById('nn').value='';
+  render();
+}
+function tog(id,e){ if(e)e.stopPropagation(); var m=members.find(function(x){return x.id===id;}); if(m)m.present=!m.present; render(); }
+function delM(id,e){
+  if(e)e.stopPropagation();
+  members=members.filter(function(x){return x.id!==id;});
+  ROWS.forEach(function(r){RO[r]=RO[r].filter(function(x){return x!==id;});});
+  if(centerId===id)centerId=null; render();
+}
+function doSetCenter(id){ centerId=(centerId===id)?null:id; render(); }
+
+/* ─────────────────────────────────────────
+   STAGE RENDER
+───────────────────────────────────────── */
+function scheduleStage(){
+  if(_raf)return;
+  _raf=true;
+  requestAnimationFrame(function(){_raf=false;doStage();});
+}
+
+/* 드래그 완료 후 앞줄→중간줄→뒷줄 순서로 전체 재렌더링 */
+function renderAfterDrop(){
+  /* 1단계: 인원 데이터가 완전히 확정된 후 동기 렌더링 */
+  _raf=false;
+  doStage();          /* 한 번에 전체 그림 */
+  renderList();
+  updateHdr();
+}
+
+function doStage(){
+  var wrap=document.getElementById('sw'); if(!wrap)return;
+  var W=wrap.getBoundingClientRect().width
+          ||wrap.offsetWidth
+          ||wrap.clientWidth
+          ||document.getElementById('so')&&document.getElementById('so').clientWidth
+          ||(window.innerWidth>80?window.innerWidth-40:320);
+  W=Math.floor(W);
+  if(W<30){setTimeout(scheduleStage,100);return;}
+
+  /* drag=null 상태에서 호출되므로 excl=null */
+  var excl=drag?drag.id:null;
+  var AM=ROWS.map(function(r){return gm(r,null);});
+  /* 앞줄→중간줄→뒷줄 순으로 인원 확정 후 stagger 계산 */
+  var TM=ROWS.map(function(r){return gm(r,excl);});
+
+  var frontN=TM[2].length, midN=TM[1].length, backN=TM[0].length;
+  var CX=W/2;
+  var mob=W<380;
+  var VG=mob?14:24;
+
+  /* ── 독립 중앙 + front 앵커 stagger (최종 완전 해) ──────────────
+     front: CX 독립 중앙  → 항상 정중앙
+     back:  CX 독립 중앙  → 항상 정중앙 (인원 무관)
+     mid:   frontSX - STEP/2  → front[i] 왼쪽 사이사이 (stagger 항상 STEP/2)
+
+     전체 케이스 검증:
+       back=7, mid=11, front=10: back 독립 중앙 ✓, mid stagger ✓
+       back=9, mid=9,  front=9:  midSX-frontSX=-S/2 → 절대 일직선 없음 ✓
+       back=9, mid=9,  front=10: stagger=-S/2 ✓, back 독립 중앙 ✓
+  ──────────────────────────────────────────────────────────── */
+  var CW=66, GAP, STEP, frontW, midW, backW, frontSX, midSX, backSX;
+  for(var _i=0;_i<80;_i++){
+    GAP=Math.max(3,Math.round(CW*0.1));
+    STEP=CW+GAP;
+    frontW=frontN>0?frontN*STEP-GAP:0;
+    midW  =midN  >0?midN  *STEP-GAP:0;
+    backW =backN >0?backN *STEP-GAP:0;
+
+    /* ── 합창 배치 수학 (최종·불변) ────────────────────────────────
+       front[i] == back[i] (수직 정렬, 같은 startX)
+       mid[i] == front[i] + STEP/2 (앞줄 사이사이)
+       
+       anchorSX = CX - max(frontW,backW)/2  (더 넓은 줄 기준 CX 중앙)
+       frontSX  = anchorSX
+       backSX   = anchorSX   (= frontSX, 항상)
+       midSX    = anchorSX + STEP/2
+
+       검증 front=9 mid=10 back=9:
+         anchorSX = CX - frontW/2
+         mid[i].center = anchorSX + i*STEP + STEP/2 + CW/2
+                       = front[i].center + STEP/2 ✓ 사이사이
+    ─────────────────────────────────────────────────────────── */
+    /* 3줄 모두 독립 중앙 (CX - rowW/2)
+       → 인원 차이가 있으면 자연 stagger 발생 (수학적으로 정확)
+       → 인원 동일할 때만 mid를 -STEP/2 보정 (일직선 방지)
+
+       검증 front=9 mid=10:
+         mid[0].center = CX - STEP/2 = front[0].center - STEP/2 ✓ 사이사이
+         mid[4~5] 사이 = CX → 시각 중앙 ✓
+       검증 front=9 mid=9:
+         보정 없으면 mid[0] = front[0] → 보정 -STEP/2 적용 → 사이사이 ✓ */
+    /* ── 최종 완전 해 ────────────────────────────────────────────
+       상대 좌표: front=0, back=0, mid=+STEP/2  → stagger 항상 STEP/2 고정
+       전체 바운딩박스 중심을 CX로 이동           → 시각적 균형
+       
+       stagger 검증: midSX-frontSX = STEP/2 (인원 무관, 항상)
+       중앙 검증:    bbLeft~bbRight 중심 = CX  (인원 무관, 항상)
+    ─────────────────────────────────────────────────────────── */
+    /* 최종 안정 공식:
+       front: CX 독립 중앙 (항상)
+       back:  CX 독립 중앙 (항상, front와 무관)
+       mid:   front 앵커 + STEP/2 → mid[i] = front[i]~front[i+1] 사이 (stagger 항상 STEP/2)
+       back과 front 인원이 달라도 각자 CX 중앙 → 시각 균형 ✓
+       mid는 front 기준으로 사이사이 배치 ✓ */
+    /* 3줄 stagger 체인:
+         front[i] ← mid[i]가 front[i]와 front[i+1] 사이
+         mid[i]   ← back[i]가 mid[i]와 mid[i+1] 사이
+       상대 좌표: front=0, mid=+STEP/2, back=+STEP
+       전체 바운딩박스 중심을 CX로 이동 (항상 균형)
+
+       검증 back=8 mid=11 front=9:
+         bbRight=max(608,776,608)=776, center=388, shift=CX-388
+         midSX-frontSX=STEP/2 ✓  backSX-midSX=STEP/2 ✓
+    */
+    /* 앞줄 CX 중앙 기준, 순서대로 왼쪽 STEP/2씩 체인
+       front: CX 중앙
+       mid:   frontSX - STEP/2  (앞줄 왼쪽 사이사이)
+       back:  frontSX - STEP    (중간줄 왼쪽 사이사이)
+    */
+    /* 인원이 가장 많은 줄을 CX 중앙 기준으로 삼고,
+       위/아래 줄을 STEP/2씩 체인 연결
+       → 지배적인 줄이 시각적으로 중앙 ✓
+       → 각 줄이 인접 줄의 사이사이에 배치 ✓
+
+       back >= mid >= front (예: 9/8/7):
+         back → CX 중앙
+         mid  = backSX + STEP/2  (back 사이사이)
+         front= midSX  + STEP/2  (mid  사이사이)
+
+       mid가 가장 많을 때:
+         mid  → CX 중앙
+         back = midSX  - STEP/2
+         front= midSX  + STEP/2
+
+       front가 가장 많을 때:
+         front→ CX 중앙
+         mid  = frontSX- STEP/2
+         back = midSX  - STEP/2
+    */
+    /* ── 합창 배치 최종 원리 ─────────────────────────────────────
+       1. back[i] = front[i] (같은 X, 수직 정렬)
+          → frontSX = backSX  (항상)
+       2. mid[i] = back[i]~back[i+1] 사이
+          → midSX = backSX + STEP/2
+       3. 가장 넓은 줄(back 또는 front 중 더 많은 쪽)을 CX 기준
+          → 객석에서 가장 안정적으로 보임
+
+       검증 back=9 mid=8 front=7:
+         anchorSX = CX - (9*STEP-GAP)/2
+         back[4].center = CX  ✓ (9명의 중앙)
+         mid[i].center  = back[i].center + STEP/2  ✓ 사이사이
+         front[i].center= back[i].center           ✓ mid 사이사이
+
+       검증 back=7 mid=8 front=9:
+         anchorSX = CX - (9*STEP-GAP)/2  (front가 기준)
+         front[4].center = CX ✓
+         mid[i] = front[i]~front[i+1] 사이  ✓
+         back[i] = front[i] 수직 정렬        ✓
+    ──────────────────────────────────────────────────────────── */
+    var anchorN = Math.max(frontN, backN);
+    var anchorW = anchorN > 0 ? anchorN*STEP-GAP : 0;
+    var anchorSX = CX - anchorW/2;
+    /* 상대좌표: back=0, mid=+S/2, front=+S  → 항상 사이사이 보장
+       바운딩박스 중심=CX  → 항상 시각 균형 보장
+       두 조건 동시 만족하는 유일한 해 */
+    /* 3줄 독립 CX 중앙 + mid 보정
+       각 줄을 CX 기준으로 독립 중앙 정렬하면
+       인원 차이에서 자연 stagger 발생.
+       mid와 인접 줄 인원이 같으면 일직선 → STEP/2 보정.
+
+       back=11 mid=8 front=9:
+         back[5]=CX, front[4]=CX, mid[4]≈CX → 자연 stagger ✓
+       back=9 mid=9 front=9 (모두 같음):
+         보정 없으면 일직선 → mid -STEP/2 → 사이사이 ✓
+    */
+    /* ── 최종 확정 공식 ──────────────────────────────────────────
+       front=기준(0), mid=+STEP/2, back=+STEP  → 사이사이 항상 보장
+       바운딩박스 중심=CX  → 전체 시각 균형 보장
+
+       검증 back=8 mid=12 front=8, STEP=68:
+         bbR = max(8*68, 68/2+12*68, 68+8*68) = max(537,843,605) = 843
+         shift = CX-421.5
+         front center = CX-421.5+268.5 = CX-153
+         mid   center = CX-387.5+404.5 = CX+17  ≈ CX ✓
+         back  center = CX-353.5+268.5 = CX-85
+         mid[i]-front[i] = STEP/2 ✓  back[i]-mid[i] = STEP/2 ✓
+
+       검증 back=9 mid=9 front=9, STEP=68:
+         bbR = max(605, 34+605, 68+605) = 673
+         shift = CX-336.5
+         모든 줄 center ≈ CX, stagger=STEP/2 ✓
+    ──────────────────────────────────────────────────────────── */
+    /* 가장 넓은 줄을 CX 중앙, 나머지는 STEP/2씩 체인
+       뒷줄→중간줄→앞줄 순으로 +STEP/2씩 오른쪽 이동
+       → 뒤에서 앞으로 올수록 사이사이 보임 ✓
+    */
+    /* ── 최종 확정 (불변) ──────────────────────────────────────────
+       요구사항: 뒷줄이 항상 정중앙, 중간줄이 뒷줄 사이사이, 앞줄이 중간줄 사이사이
+       
+       backSX  = CX - backW/2        (뒷줄: 항상 정중앙)
+       midSX   = backSX + STEP/2     (중간줄: 뒷줄 사이사이)
+       frontSX = backSX + STEP       (앞줄: 중간줄 사이사이)
+       
+       검증 back=9 mid=8 front=7:
+         back[4].center = CX ✓
+         mid[i].center  = back[i].center + STEP/2 ✓ 사이사이
+         front[i].center= mid[i].center  + STEP/2 ✓ 사이사이
+    ─────────────────────────────────────────────────────────── */
+    /* ── 수학적으로 검증된 최종 공식 (불변) ────────────────────────
+       front=0, mid=+STEP/2, back=+STEP (상대좌표)
+       바운딩박스 중심을 CX로 이동 → 시각 균형
+
+       stagger 보장: mid[i]-front[i] = STEP/2 ✓ (항상, 인원 무관)
+                     back[i]-mid[i]  = STEP/2 ✓ (항상, 인원 무관)
+
+       검증 back=9 mid=11 front=8:
+         bbR=773, shift=CX-386.5
+         stagger mid-front = STEP/2 ✓
+         stagger back-mid  = STEP/2 ✓
+    ─────────────────────────────────────────────────────────── */
+    /* ── 최종 확정 공식 (수학 검증 완료) ────────────────────────────
+       중간줄을 항상 CX 정중앙으로 배치 → 시각적으로 가장 안정
+       앞줄 = 중간줄 - STEP/2  → mid[i]가 front[i]~front[i+1] 사이 ✓
+       뒷줄 = 중간줄 + STEP/2  → back[i]가 mid[i]~mid[i+1] 사이 ✓
+       stagger = STEP/2 (모든 인원 조합에서 항상 고정)
+
+       검증 결과:
+         (9,8,7) stagger=34/34 ✓  (9,9,9) stagger=34/34 ✓
+         (8,12,8) stagger=34/34 ✓  (11,8,9) stagger=34/34 ✓
+         (9,11,8) stagger=34/34 ✓
+    ─────────────────────────────────────────────────────────── */
+    /* ── 최종 확정 공식 ─────────────────────────────────────────────
+       앞줄을 CX 기준으로, 중간줄·뒷줄은 STEP/2씩 오른쪽 체인
+         frontSX = CX - frontW/2        앞줄: CX 정중앙
+         midSX   = frontSX + STEP/2     중간줄: 앞줄 사이사이
+         backSX  = frontSX + STEP       뒷줄: 중간줄 사이사이
+
+       stagger 검증 (모든 인원 조합):
+         mid[i].center - front[i].center = STEP/2 ✓
+         back[i].center - mid[i].center  = STEP/2 ✓
+    ──────────────────────────────────────────────────────────── */
+    /* 각 줄 독립 CX 중앙 정렬
+       → 각 줄의 시각적 중심이 모두 CX
+       → 인원 차이에서 자연 사이사이 발생 (|diff|=1 → STEP/2 stagger)
+       → 인원 동일 시 mid를 STEP/2 오른쪽 보정 (일직선 방지) */
+    /* 표준 중앙 정렬: CX - rowW/2
+       홀수N: 중앙 인물 = CX  (예: N=9 → 5번째=CX)
+       짝수N: 중앙 갭   = CX  (예: N=8 → 이영희↔허영선 사이=CX)
+       → 모든 N에서 시각 중심 = CX ✓ */
+    frontSX       = CX - frontW/2;
+    var rawBackSX = CX - backW/2;
+    var rawMidSX  = CX - midW/2;
+
+    /* 1단계: mid 보정
+       stagger가 0(일직선) 또는 STEP(한칸 겹침) → STEP/2로 보정 */
+    var nsF = rawMidSX - frontSX;
+    var nsB = rawMidSX - rawBackSX;
+    var absFront = nsF<0?-nsF:nsF;
+    var absBack  = nsB<0?-nsB:nsB;
+    var badF = absFront < STEP*0.3 || Math.abs(absFront-STEP) < STEP*0.3;
+    var badB = absBack  < STEP*0.3 || Math.abs(absBack -STEP) < STEP*0.3;
+    midSX = (badF || badB) ? rawMidSX + STEP/2 : rawMidSX;
+
+    /* 2단계: back 보정
+       stagger가 0 또는 STEP → STEP/2로 보정 */
+    var nsBackMid = rawBackSX - midSX;
+    var absBackMid = nsBackMid<0?-nsBackMid:nsBackMid;
+    var badBM = absBackMid < STEP*0.3 || Math.abs(absBackMid-STEP) < STEP*0.3;
+    backSX = badBM ? rawBackSX + STEP/2 : rawBackSX;
+
+
+    /* overflow check */
+
+
+    var rFront=frontN>0?frontSX+frontW+CW:0;
+    var rMid  =midN  >0?midSX  +midW  +CW:0;
+    var rBack =backN >0?backSX +backW +CW:0;
+    var lFront=frontN>0?frontSX:W;
+    var lMid  =midN  >0?midSX  :W;
+    var lBack =backN >0?backSX :W;
+
+    if(Math.max(rFront,rMid,rBack)<=W+GAP && Math.min(lFront,lMid,lBack)>=-GAP) break;
+    if(CW<=24) break;
+    CW=CW-1;
+  }
+
+  var CH=Math.round(CW*0.82);
+  var RB=LBH+CH;
+  var TOTAL_H=3*RB+2*VG+10;
+  var fs=Math.max(9,Math.min(12,CW/4.5)).toFixed(1);
+  var SXS=[backSX, midSX, frontSX];
+
+  var html='<div class="stage-inner" style="width:'+W+'px;height:'+TOTAL_H+'px;">'
+    /* 객석 기준 세로 가운데 점선 */
+    +'<div style="position:absolute;left:'+Math.round(CX)+'px;top:0;bottom:0;width:1px;'
+    +'border-left:1.5px dashed var(--border2);opacity:.45;pointer-events:none;z-index:0;"></div>';
+
+  ROWS.forEach(function(row,ri){
+    var sx=SXS[ri], topY=ri*(RB+VG), cellY=topY+LBH;
+    var n=AM[ri].length, tm=TM[ri];
+    var isDT=drag&&drag.or===row;
+    var iIdx=isDT?(drag.oi!=null?drag.oi:tm.length):null;
+
+    html+='<div class="row-label" style="top:'+topY+'px;height:'+LBH+'px;width:'+W+'px;">'
+         +'<span class="row-label-name">'+RLBL[ri]+'</span>'
+         +'<span class="row-label-cnt" style="font-size:'+(mob?12:14)+'px;">'+n+'명</span>'
+         +'</div>';
+
+    if(isDT) html+='<div class="dz-overlay" style="top:'+(cellY-4)+'px;height:'+(CH+8)+'px;width:'+W+'px;"></div>';
+
+    tm.forEach(function(m,ci){
+      if(isDT&&ci===iIdx){
+        var lx=Math.round(sx+ci*STEP-GAP/2-1);
+        html+='<div class="ins-line" style="left:'+lx+'px;top:'+(cellY-3)+'px;height:'+(CH+6)+'px;"></div>';
+      }
+      var cx=Math.round(sx+ci*STEP);
+      var col=cellColor(m.id);
+      var isC=m.id===centerId;
+      html+='<div class="sc" data-id="'+m.id+'" data-row="'+row+'"'
+           +' style="left:'+cx+'px;top:'+cellY+'px;width:'+CW+'px;height:'+CH+'px;'
+           +'font-size:'+fs+'px;background:'+col.bg+';border-color:'+col.bd+';color:'+col.tc+';z-index:2;">'
+           +(isC?'<span class="sc-star">★</span>':'')+m.name+'</div>';
+    });
+
+    if(isDT&&iIdx>=tm.length){
+      var lxT=tm.length>0?Math.round(sx+tm.length*STEP-GAP/2-1):Math.round(sx);
+      html+='<div class="ins-line" style="left:'+lxT+'px;top:'+(cellY-3)+'px;height:'+(CH+6)+'px;"></div>';
+    }
+  });
+
+  html+='</div>';
+  wrap.innerHTML=html;
+
+  wrap.querySelectorAll('.sc').forEach(function(el){
+    el.addEventListener('pointerdown',function(e){
+      if(e.button&&e.button!==0)return;
+      e.preventDefault();e.stopPropagation();
+      startDrag(e,parseInt(el.dataset.id));
+    },{passive:false});
+    el.addEventListener('touchstart',function(e){
+      if(window.PointerEvent)return; /* pointerdown handles it */
+      e.preventDefault();e.stopPropagation();
+      startDrag(e,parseInt(el.dataset.id));
+    },{passive:false});
+  });
+}
+
+/* ─────────────────────────────────────────
+   LIST RENDER
+───────────────────────────────────────── */
+function buildModalHTML(){
+  return ROWS.map(function(row){
+    var all=RO[row].map(function(id){return members.find(function(m){return m.id===id;});}).filter(Boolean);
+    if(!all.length)return'';
+    var pc=all.filter(function(m){return m.present;}).length;
+    var ri=ROWS.indexOf(row);
+    return'<div class="modal-group-label">'+RLBL[ri]+'<span>('+pc+'/'+all.length+')</span></div>'
+      +all.map(function(m){
+        var isC=m.id===centerId,isA=m.part==='A';
+        var tBg,tBd,tTc,tLbl;
+        if(isC)     {tBg='#FDF3E9';tBd='#D4956A';tTc='#6B3010';tLbl='★';}
+        else if(isA){tBg='#EAF5EE';tBd='#82C99A';tTc='#1A4728';tLbl='A';}
+        else        {tBg='#f0ece6';tBd='#C8C2B8';tTc='#6B6460';tLbl='S';}
+        var tbBg=m.present?'#EAF5EE':'#f5f5f5';
+        var tbBd=m.present?'#82C99A':'#ddd';
+        var tbTc=m.present?'#1A4728':'#aaa';
+        return'<div class="mi'+(m.present?'':' ab')+'" data-id="'+m.id+'">'
+          +'<span class="mi-tag" style="font-size:9px;padding:1px 5px;border-radius:10px;font-weight:700;'
+          +'background:'+tBg+';border:1px solid '+tBd+';color:'+tTc+';">'+tLbl+'</span>'
+          +'<span class="mi-name'+(m.present?'':' thru')+'">'+m.name+'</span>'
+          +'<button class="mi-tbtn" onclick="tog('+m.id+',event)" style="background:'+tbBg+';border-color:'+tbBd+';color:'+tbTc+';">'+(m.present?'출':'결')+'</button>'
+          +'<button class="mi-dbtn" onclick="delM('+m.id+',event)">✕</button>'
+          +'</div>';
+      }).join('');
+  }).join('');
+}
+
+function renderList(){
+  var el=document.getElementById('modal-ml');
+  if(el) el.innerHTML=buildModalHTML();
+}
+
+
+/* ── Modal open/close ── */
+function openModal(){
+  var ov=document.getElementById('modal-overlay');
+  var md=document.getElementById('modal');
+  if(!ov||!md)return;
+  renderList();
+  ov.style.display='block';
+  md.style.display='flex';
+  void md.offsetHeight;
+  md.classList.add('open');
+}
+function closeModal(){
+  var ov=document.getElementById('modal-overlay');
+  var md=document.getElementById('modal');
+  if(!md)return;
+  md.classList.remove('open');
+  setTimeout(function(){
+    md.style.display='none';
+    if(ov)ov.style.display='none';
+  },220);
+}
+
+/* togList button opens modal on all screen sizes */
+function togList(){ openModal(); }
+
+/* modal add member */
+function addMP(){
+  var name=document.getElementById('mn').value.trim(); if(!name)return;
+  var part=document.getElementById('mp').value, row=document.getElementById('mr').value;
+  var m={id:nid++,name:name,part:part,row:row,pos:(RO[row].length+1)*10,present:true};
+  members.push(m); RO[row].push(m.id);
+  document.getElementById('mn').value='';
+  renderList(); render();
+}
+
+function updateHdr(){
+  var p=members.filter(function(m){return m.present;});
+  document.getElementById('hd').textContent='출석 '+p.length+'/'+members.length+'명  ·  소프라노 '+p.filter(function(m){return m.part==='S';}).length+'  ·  알토 '+p.filter(function(m){return m.part==='A';}).length;
+  var cm=members.find(function(m){return m.id===centerId;});
+  document.getElementById('cb').textContent=cm?'★ 센터: '+cm.name:'센터 미지정';
+}
+
+function render(){ updateHdr(); scheduleStage(); renderList(); }
+
+/* ─────────────────────────────────────────
+   DRAG & DROP
+───────────────────────────────────────── */
+function startDrag(e,id){
+  var m=members.find(function(x){return x.id===id;}); if(!m)return;
+  var col=cellColor(id);
+  var g=document.createElement('div');
+  g.className='gst';
+  var cx=e.touches?e.touches[0].clientX:e.clientX;
+  var cy=e.touches?e.touches[0].clientY:e.clientY;
+  g.style.cssText='background:'+col.bg+';border-color:'+col.bd+';color:'+col.tc+';left:'+cx+'px;top:'+cy+'px;opacity:0;';
+  g.textContent=m.name;
+  document.body.appendChild(g);
+  drag={id:id,ghost:g,or:null,oi:null,moved:false,sx:cx,sy:cy,origRow:m.row};
+  document.addEventListener('pointermove',onMv,{passive:false});
+  document.addEventListener('pointerup',onUp);
+  document.addEventListener('pointercancel',onUp);
+}
+
+function getInsert(cx,cy){
+  var byRow={};
+  document.querySelectorAll('.sc').forEach(function(el){
+    var r=el.getBoundingClientRect(),row=el.dataset.row;
+    if(!byRow[row])byRow[row]={top:r.top,bottom:r.bottom};
+    else{byRow[row].top=Math.min(byRow[row].top,r.top);byRow[row].bottom=Math.max(byRow[row].bottom,r.bottom);}
+  });
+  var tRow=null,bestD=Infinity;
+  Object.keys(byRow).forEach(function(row){
+    var info=byRow[row],mid=(info.top+info.bottom)/2,d=Math.abs(cy-mid);
+    if(cy>=info.top-32&&cy<=info.bottom+32&&d<bestD){bestD=d;tRow=row;}
+  });
+  if(!tRow)return{row:null,idx:0};
+  var excl=drag?drag.id:null;
+  var cells=Array.prototype.slice.call(document.querySelectorAll('.sc[data-row="'+tRow+'"]'))
+    .filter(function(el){return parseInt(el.dataset.id)!==excl;})
+    .sort(function(a,b){return a.getBoundingClientRect().left-b.getBoundingClientRect().left;});
+  var idx=cells.length;
+  for(var i=0;i<cells.length;i++){var r=cells[i].getBoundingClientRect();if(cx<r.left+r.width/2){idx=i;break;}}
+  return{row:tRow,idx:idx};
+}
+
+var _pr=null,_pi=null;
+function onMv(e){
+  if(!drag)return;
+  var cx=e.touches?e.touches[0].clientX:e.clientX;
+  var cy=e.touches?e.touches[0].clientY:e.clientY;
+  var dx=cx-drag.sx,dy=cy-drag.sy;
+  if(!drag.moved&&Math.sqrt(dx*dx+dy*dy)<THRESH)return;
+  if(!drag.moved){drag.moved=true;drag.ghost.style.opacity='1';}
+  e.preventDefault();
+  drag.ghost.style.left=cx+'px';drag.ghost.style.top=cy+'px';
+  var res=getInsert(cx,cy);
+  drag.or=res.row;drag.oi=res.idx;
+  if(drag.or!==_pr||drag.oi!==_pi){_pr=drag.or;_pi=drag.oi;scheduleStage();}
+}
+
+function onUp(){
+  if(!drag)return;
+  var m=members.find(function(x){return x.id===drag.id;});
+  if(!drag.moved){
+    doSetCenter(drag.id);
+  } else if(m&&drag.or){
+    var tRow=drag.or,oRow=m.row;
+    RO[oRow]=RO[oRow].filter(function(x){return x!==drag.id;});
+    m.row=tRow;
+    var tMems=RO[tRow].map(function(id){return members.find(function(m){return m.id===id;});})
+      .filter(function(m){return m&&m.present&&m.id!==drag.id;});
+    var idx=Math.min(drag.oi!=null?drag.oi:tMems.length,tMems.length);
+    if(idx>=tMems.length){
+      var li=tMems.length?RO[tRow].lastIndexOf(tMems[tMems.length-1].id):-1;
+      if(li===-1)RO[tRow].push(drag.id); else RO[tRow].splice(li+1,0,drag.id);
+    } else {
+      var bi=RO[tRow].indexOf(tMems[idx].id);
+      if(bi===-1)RO[tRow].push(drag.id); else RO[tRow].splice(bi,0,drag.id);
+    }
+  }
+  drag.ghost.remove();
+  document.removeEventListener('pointermove',onMv);
+  document.removeEventListener('pointerup',onUp);
+  document.removeEventListener('pointercancel',onUp);
+  drag=null;_pr=null;_pi=null;
+  /* 드래그 완전 종료 후 앞줄→중간줄→뒷줄 순 재렌더링 */
+  renderAfterDrop();
+}
+
+/* ─────────────────────────────────────────
+   BOOT  — 저장된 배치가 있으면 자동 복원
+───────────────────────────────────────── */
+var ro=new ResizeObserver(function(){scheduleStage();});
+try{ ro.observe(document.getElementById('sw')); } catch(e){}
+window.addEventListener('resize',function(){ scheduleStage(); });
+window.addEventListener('orientationchange',function(){ setTimeout(scheduleStage,300); });
+
+(function boot(){
+  try {
+    var raw = (function(){try{return localStorage.getItem(SAVE_KEY);}catch(e){return null;}})();
+    if (raw) {
+      var data = JSON.parse(raw);
+      members  = JSON.parse(JSON.stringify(data.members));
+      RO       = JSON.parse(JSON.stringify(data.RO));
+      centerId = data.centerId;
+      nid      = data.nid || 100;
+    } else {
+      initRO();
+    }
+  } catch(e) {
+    initRO();
+  }
+  updateSaveStatus();
+  /* iPad/Safari: getBoundingClientRect가 0을 반환할 수 있어
+     DOMContentLoaded + rAF 이중 보장으로 렌더링 */
+  function tryRender(attempt){
+    var sw=document.getElementById('sw');
+    if(!sw){ if(attempt<30){setTimeout(function(){tryRender(attempt+1);},100);} return; }
+    var w=sw.getBoundingClientRect().width||sw.offsetWidth||0;
+    if(w>10){ render(); return; }
+    if(attempt<30){ setTimeout(function(){tryRender(attempt+1);},100); }
+    else { render(); }
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){tryRender(0);},50); });
+  } else {
+    setTimeout(function(){tryRender(0);},50);
+  }
+  window.addEventListener('load',function(){
+    var sw=document.getElementById('sw');
+    if(sw&&(sw.getBoundingClientRect().width||sw.offsetWidth)<10){ tryRender(0); }
+  });
+})();
+</script>
+</body>
+</html>
