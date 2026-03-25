@@ -675,6 +675,7 @@ body {
   #app { padding: 8px 6px 50px; }
 }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
 
@@ -703,6 +704,7 @@ body {
       <button class="btn primary" onclick="saveLayout()">배치 저장</button>
       <button class="btn" onclick="loadLayout()">불러오기</button>
       <button class="btn" onclick="resetLayout()">초기화</button>
+      <button class="btn btn-cap" onclick="captureStage()" title="무대 배치 이미지 저장">캡쳐</button>
     </div>
   </div>
 
@@ -758,74 +760,74 @@ body {
   <!-- ══════════════════════════════════
        USAGE GUIDE
   ══════════════════════════════════ -->
-  <div class="guide-section">
-    <div class="guide-title">사용 방법</div>
+   <div class="guide-section">
+     <div class="guide-title">사용 방법</div>
 
-    <div class="guide-grid">
+     <div class="guide-grid">
 
-      <div class="guide-step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <h4>대원 관리 열기</h4>
-          <p>상단 <span class="tag">대원 관리</span> 버튼을 눌러 팝업을 엽니다. 이름·파트(소프라노/알토)·줄(뒷줄/중간줄/앞줄)을 입력하고 <span class="tag">추가</span>를 누르면 등록됩니다. 삭제는 <span class="tag">✕</span> 버튼을 누릅니다.</p>
-        </div>
-      </div>
+       <div class="guide-step">
+         <div class="step-num">1</div>
+         <div class="step-body">
+           <h4>대원 관리</h4>
+           <p>상단 <span class="tag">대원 관리</span> 버튼을 눌러 팝업을 엽니다. 이름·파트(소프라노/알토)·줄(뒷줄/중간줄/앞줄)을 입력 후 <span class="tag">추가</span>로 등록합니다. <span class="tag">✕</span> 버튼으로 삭제합니다. 상단 <span class="tag">전체 출석</span> / <span class="tag">전체 결석</span> 버튼으로 일괄 처리할 수 있습니다.</p>
+         </div>
+       </div>
 
-      <div class="guide-step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <h4>출결 체크</h4>
-          <p>팝업의 대원 목록에서 <span class="tag">출</span> / <span class="tag">결</span> 버튼으로 당일 출석 여부를 설정합니다. 결석 대원은 무대 배치에서 자동으로 제외되며, 줄별 인원 수가 즉시 업데이트됩니다.</p>
-        </div>
-      </div>
+       <div class="guide-step">
+         <div class="step-num">2</div>
+         <div class="step-body">
+           <h4>출결 체크</h4>
+           <p>팝업의 대원 목록에서 <span class="tag">출</span> / <span class="tag">결</span> 버튼으로 당일 출석 여부를 설정합니다. 결석 대원은 무대 배치에서 자동으로 제외되고 줄별 인원이 즉시 반영됩니다. 소프라노는 흰색, 알토는 초록색으로 구분됩니다.</p>
+         </div>
+       </div>
 
-      <div class="guide-step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <h4>센터 지정</h4>
-          <p>무대의 대원 셀을 <strong>클릭</strong>하면 전체 센터로 지정됩니다. 센터 대원은 <span class="tag">★</span> 표시와 함께 황금색으로 강조됩니다. 다시 클릭하면 해제됩니다.</p>
-        </div>
-      </div>
+       <div class="guide-step">
+         <div class="step-num">3</div>
+         <div class="step-body">
+           <h4>센터 지정</h4>
+           <p>무대의 대원 셀을 <strong>클릭</strong>하면 전체 센터로 지정됩니다. 센터 대원은 <span class="tag">★</span> 표시와 함께 황금색으로 강조되며, 다시 클릭하면 해제됩니다. 현재 센터는 상단 헤더에도 표시됩니다.</p>
+         </div>
+       </div>
 
-      <div class="guide-step">
-        <div class="step-num">4</div>
-        <div class="step-body">
-          <h4>위치 이동</h4>
-          <p>무대의 셀을 <strong>드래그</strong>하여 같은 줄 안에서 순서를 바꾸거나 다른 줄로 이동할 수 있습니다. 드래그 중 주황색 삽입 선이 배치될 위치를 안내합니다.</p>
-        </div>
-      </div>
+       <div class="guide-step">
+         <div class="step-num">4</div>
+         <div class="step-body">
+           <h4>위치 이동</h4>
+           <p>무대의 셀을 <strong>드래그</strong>하여 같은 줄 안에서 순서를 바꾸거나 다른 줄로 이동할 수 있습니다. 드래그 중 주황색 삽입 선이 위치를 안내합니다. 이동 후 전체 3줄이 사이사이 규칙에 맞춰 자동으로 재정렬됩니다.</p>
+         </div>
+       </div>
 
-      <div class="guide-step">
-        <div class="step-num">5</div>
-        <div class="step-body">
-          <h4>배치 저장</h4>
-          <p>상단 <span class="tag">배치 저장</span>을 누르면 현재 출결·배치·순서·센터 정보가 기기에 저장됩니다. 다음에 파일을 열거나 새로고침(F5) 시 <strong>마지막 저장 배치가 자동으로 복원</strong>됩니다.</p>
-        </div>
-      </div>
+       <div class="guide-step">
+         <div class="step-num">5</div>
+         <div class="step-body">
+           <h4>배치 저장 / 초기화</h4>
+           <p><span class="tag">배치 저장</span>을 누르면 현재 출결·배치·순서·센터 정보가 기기에 저장됩니다. 파일을 다시 열거나 새로고침 시 <strong>자동으로 복원</strong>됩니다. <span class="tag">초기화</span>는 마지막 저장 시점으로 되돌립니다. <span class="tag">불러오기</span>로 수동 복원도 가능합니다.</p>
+         </div>
+       </div>
 
-      <div class="guide-step">
-        <div class="step-num">6</div>
-        <div class="step-body">
-          <h4>초기화</h4>
-          <p><span class="tag">초기화</span>를 누르면 가장 최근에 저장한 배치로 되돌아갑니다. 저장 이후 변경된 출결·대원 정보도 저장 시점으로 함께 복원됩니다. 저장 내역이 없으면 기본 배치로 초기화됩니다.</p>
-        </div>
-      </div>
+       <div class="guide-step">
+         <div class="step-num">6</div>
+         <div class="step-body">
+           <h4>배치 캡쳐</h4>
+           <p><span class="tag">캡쳐</span> 버튼을 누르면 무대 배치 영역이 이미지로 저장됩니다. 클립보드 복사를 지원하는 환경(Chrome, macOS Safari 등)에서는 클립보드에 바로 복사되어 카카오톡 등에 붙여넣기 할 수 있습니다. 미지원 환경에서는 PNG 파일로 자동 다운로드됩니다.</p>
+         </div>
+       </div>
 
-    </div>
+     </div>
 
-    <div class="guide-tips">
-      <h4>💡 추가 안내</h4>
-      <div class="tip-list">
-        <div class="tip-item"><span class="tip-dot"></span>파일을 열거나 새로고침하면 저장된 배치가 자동 복원됩니다</div>
-        <div class="tip-item"><span class="tip-dot"></span>초기화는 저장된 마지막 시점으로 되돌리며, 대원 명단도 그 시점으로 복원됩니다</div>
-        <div class="tip-item"><span class="tip-dot"></span>중간줄은 앞줄 대원의 왼쪽 사이사이에 배치됩니다</div>
-        <div class="tip-item"><span class="tip-dot"></span>알토 파트는 초록색으로 구분됩니다</div>
-        <div class="tip-item"><span class="tip-dot"></span>화면 크기에 따라 셀 크기가 자동 조정됩니다</div>
-        <div class="tip-item"><span class="tip-dot"></span>상단 <strong>대원 관리</strong> 버튼으로 대원 추가·출결·삭제를 할 수 있습니다</div>
-        <div class="tip-item"><span class="tip-dot"></span>저장 데이터는 이 기기의 브라우저에만 보관됩니다</div>
-      </div>
-    </div>
-  </div>
+     <div class="guide-tips">
+       <h4>추가 안내</h4>
+       <div class="tip-list">
+         <div class="tip-item"><span class="tip-dot"></span>3줄 배치는 객석 기준으로 뒷줄·앞줄이 정중앙 정렬되고, 중간줄은 인접 줄 사이사이에 자동 배치됩니다</div>
+         <div class="tip-item"><span class="tip-dot"></span>대원을 다른 줄로 이동하면 전체 3줄이 사이사이 규칙에 맞춰 즉시 재정렬됩니다</div>
+         <div class="tip-item"><span class="tip-dot"></span>화면 크기에 따라 셀 크기가 자동 조정되며, 스크롤 없이 항상 한 화면에 표시됩니다</div>
+         <div class="tip-item"><span class="tip-dot"></span>저장 데이터는 이 기기의 브라우저에만 보관되며, 카카오톡 등 일부 인앱브라우저에서는 저장이 제한될 수 있습니다</div>
+         <div class="tip-item"><span class="tip-dot"></span>아이폰·아이패드·맥북·PC 모든 기기의 브라우저에서 실행 가능합니다</div>
+         <div class="tip-item"><span class="tip-dot"></span>캡쳐 버튼으로 배치도를 이미지로 저장해 공유할 수 있습니다</div>
+       </div>
+     </div>
+   </div>
+
 
 </div><!-- /#app -->
 
@@ -1060,6 +1062,48 @@ function scheduleStage(){
 }
 
 /* 드래그 완료 후 앞줄→중간줄→뒷줄 순서로 전체 재렌더링 */
+function captureStage(){
+  var target = document.querySelector('.stage-card');
+  if(!target){ showToast('캡쳐 대상을 찾을 수 없습니다'); return; }
+  showToast('캡쳐 중...');
+  html2canvas(target, {
+    backgroundColor: '#F8F6F2',
+    scale: 2,
+    useCORS: true,
+    allowTaint: true,
+    logging: false
+  }).then(function(canvas){
+    canvas.toBlob(function(blob){
+      if(!blob){ showToast('캡쳐 실패'); return; }
+      /* 클립보드 지원 여부 확인 */
+      if(navigator.clipboard && navigator.clipboard.write){
+        var item = new ClipboardItem({'image/png': blob});
+        navigator.clipboard.write([item]).then(function(){
+          showToast('클립보드에 복사되었습니다 ✓');
+        }).catch(function(){
+          /* 클립보드 실패 시 다운로드로 대체 */
+          downloadCanvas(canvas);
+        });
+      } else {
+        /* 클립보드 미지원 시 이미지 다운로드 */
+        downloadCanvas(canvas);
+      }
+    }, 'image/png');
+  }).catch(function(e){
+    showToast('캡쳐 실패: ' + e.message);
+  });
+}
+
+function downloadCanvas(canvas){
+  var link = document.createElement('a');
+  var now = new Date();
+  var ts = now.getFullYear()+''+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2);
+  link.download = '찬양대배치_' + ts + '.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('이미지로 저장되었습니다 ✓');
+}
+
 function renderAfterDrop(){
   /* 1단계: 인원 데이터가 완전히 확정된 후 동기 렌더링 */
   _raf=false;
